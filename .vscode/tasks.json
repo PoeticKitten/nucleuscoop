@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Restore NuGet packages",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\restore-packages.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\Master"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Nucleus Co-op (Debug)",
+      "type": "process",
+      "command": "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\2019\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
+      "args": [
+        "${workspaceFolder}\\Master\\NucleusCoop.sln",
+        "/m",
+        "/p:Configuration=Debug",
+        "/p:Platform=Any CPU",
+        "/restore"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\Master",
+        "env": {
+          "DOTNET_ROOT": "${env:USERPROFILE}\\.dotnet",
+          "PATH": "${env:USERPROFILE}\\.dotnet;${env:PATH}"
+        }
+      },
+      "dependsOn": "Restore NuGet packages",
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
